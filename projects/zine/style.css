@@ -1,0 +1,20 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #101713; color: white; font-family: Arial, sans-serif; }
+.poster { width: 100%; max-width: 850px; margin: auto; text-align: center; background: url('IMG_4407.webp') center / 100% 100% no-repeat; padding: 5% 12% 6%; }
+.top-label { font-size: 14px; letter-spacing: 2px; margin: 0 0 35px; }
+header h1 { font-size: clamp(42px, 10vw, 100px); font-weight: normal; line-height: .95; letter-spacing: -3px; margin: 0 0 25px; }
+header p { font-size: 14px; }
+.songs { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 20px; margin: 75px 0 55px; }
+.song:last-child { grid-column: 1 / -1; }
+.song span { font-size: 12px; }
+.song h2 { font-size: 23px; font-weight: normal; margin: 8px 0; }
+.song p { font-size: 12px; margin: 0; }
+footer { max-width: 450px; margin: auto; }
+footer h3 { font-size: 14px; letter-spacing: 2px; }
+footer p { font-size: 14px; line-height: 1.6; }
+.bottom-label { display: flex; justify-content: space-between; text-align: left; font-size: 12px; margin-top: 35px; }
+@media (max-width: 600px) { .poster { padding: 9% 12%; } .song h2 { font-size: 18px; } .songs { gap: 25px 10px; margin: 45px 0; } }
+
+.cover { display: block; width: 76px; height: 76px; object-fit: cover; border-radius: 50%; margin: 0 auto 9px; background: #294337; }
+.songs { gap: 27px 20px; margin: 45px 0 40px; }
+@media (max-width: 600px) { .cover { width: 58px; height: 58px; } }
