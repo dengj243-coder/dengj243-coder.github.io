@@ -1,0 +1,12 @@
+* { box-sizing: border-box; }
+body { margin: 0; padding: 30px; background: #151515; color: white; font-family: Arial, sans-serif; }
+header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+h1 { font-size: 24px; font-weight: normal; }
+.start { background: white; color: black; border: none; padding: 12px 30px; cursor: pointer; }
+.screen { position: relative; width: 100%; height: 75vh; border: 1px solid white; overflow: hidden; cursor: pointer; }
+.ball { position: absolute; width: 40px; height: 40px; background: lightblue; border-radius: 50%; left: 100px; top: 100px; }
+.screen span { position: absolute; font-size: 12px; color: white; pointer-events: none; }
+.top { top: 15px; left: 50%; transform: translateX(-50%); }
+.bottom { bottom: 15px; left: 50%; transform: translateX(-50%); }
+.left { left: 15px; top: 50%; }
+.right { right: 15px; top: 50%; }
