@@ -1,0 +1,87 @@
+* { box-sizing: border-box; }
+html { min-height: 100%; }
+body {
+  margin: 0;
+  padding: 100px 7vw;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #285b38 0%, #173d29 25%, #0b2117 55%, #000 100%);
+  color: #f2f3e9;
+  font-family: Georgia, 'Times New Roman', serif;
+  overflow-x: hidden;
+}
+h1 {
+  font-size: clamp(48px, 9vw, 130px);
+  font-weight: normal;
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+  text-align: center;
+  max-width: 1100px;
+  margin: 40px auto 48px;
+}
+p { font-size: clamp(18px, 2vw, 24px); line-height: 1.8; margin: 0; }
+.intro { max-width: 650px; margin: 0 auto 120px; text-align: center; }
+section {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  align-items: center;
+  gap: clamp(30px, 6vw, 100px);
+  max-width: 1200px;
+  margin: 0 auto 140px;
+  position: relative;
+  z-index: 1;
+}
+section:has(.tree), section:has(.house) { grid-template-columns: 1.25fr 1fr; }
+section:has(.tree) p, section:has(.house) p { grid-column: 2; grid-row: 1; }
+section:has(.tree) img, section:has(.house) img { grid-column: 1; grid-row: 1; }
+section img { display: block; width: 100% !important; max-width: 100%; height: auto !important; border-radius: 4px; }
+.ending-section { margin-bottom: 30px; }
+h1, .intro { position: relative; z-index: 1; }
+table { display: none; }
+.leaves { display: contents; }
+.leaves > span {
+  position: fixed;
+  top: -12vh;
+  left: var(--x);
+  font-size: var(--size, 24px);
+  opacity: .55;
+  pointer-events: none;
+  z-index: 0;
+  animation: fall var(--speed, 15s) linear infinite;
+  animation-delay: var(--delay, 0s);
+}
+/* Use only the first 20 leaves to avoid overcrowding. */
+.leaves ~ .leaves > span, .leaves > span:nth-child(n+21) { display: none; }
+@keyframes fall {
+  0% { transform: translate(0, -5vh) rotate(0deg); }
+  25% { transform: translate(35px, 28vh) rotate(75deg); }
+  50% { transform: translate(-25px, 58vh) rotate(170deg); }
+  75% { transform: translate(45px, 88vh) rotate(260deg); }
+  100% { transform: translate(0, 125vh) rotate(360deg); }
+}
+@media (max-width: 700px) {
+  body { padding: 60px 6vw; }
+  section, section:has(.tree), section:has(.house) { grid-template-columns: 1fr; gap: 28px; margin-bottom: 80px; }
+  section:has(.tree) p, section:has(.house) p, section:has(.tree) img, section:has(.house) img { grid-column: auto; grid-row: auto; }
+  .intro { margin-bottom: 80px; }
+}
+@media (prefers-reduced-motion: reduce) { .leaves > span { display: none; animation: none; } }
+.leaves > span:nth-child(1) { --x: 82vw; --size: 18px; --speed: 11s; --delay: -24s; }
+.leaves > span:nth-child(2) { --x: 36vw; --size: 22px; --speed: 14s; --delay: -5s; }
+.leaves > span:nth-child(3) { --x: 95vw; --size: 18px; --speed: 21s; --delay: -24s; }
+.leaves > span:nth-child(4) { --x: 70vw; --size: 17px; --speed: 20s; --delay: -14s; }
+.leaves > span:nth-child(5) { --x: 5vw; --size: 15px; --speed: 12s; --delay: -7s; }
+.leaves > span:nth-child(6) { --x: 30vw; --size: 31px; --speed: 20s; --delay: -1s; }
+.leaves > span:nth-child(7) { --x: 72vw; --size: 21px; --speed: 22s; --delay: -21s; }
+.leaves > span:nth-child(8) { --x: 90vw; --size: 32px; --speed: 17s; --delay: -8s; }
+.leaves > span:nth-child(9) { --x: 58vw; --size: 33px; --speed: 15s; --delay: -1s; }
+.leaves > span:nth-child(10) { --x: 21vw; --size: 28px; --speed: 16s; --delay: -9s; }
+.leaves > span:nth-child(11) { --x: 20vw; --size: 21px; --speed: 23s; --delay: -11s; }
+.leaves > span:nth-child(12) { --x: 14vw; --size: 17px; --speed: 17s; --delay: -4s; }
+.leaves > span:nth-child(13) { --x: 46vw; --size: 26px; --speed: 20s; --delay: -9s; }
+.leaves > span:nth-child(14) { --x: 6vw; --size: 29px; --speed: 19s; --delay: -4s; }
+.leaves > span:nth-child(15) { --x: 49vw; --size: 17px; --speed: 19s; --delay: -10s; }
+.leaves > span:nth-child(16) { --x: 81vw; --size: 34px; --speed: 24s; --delay: -12s; }
+.leaves > span:nth-child(17) { --x: 74vw; --size: 21px; --speed: 22s; --delay: -3s; }
+.leaves > span:nth-child(18) { --x: 6vw; --size: 22px; --speed: 23s; --delay: -10s; }
+.leaves > span:nth-child(19) { --x: 11vw; --size: 22px; --speed: 24s; --delay: -4s; }
+.leaves > span:nth-child(20) { --x: 49vw; --size: 23px; --speed: 18s; --delay: -21s; }
